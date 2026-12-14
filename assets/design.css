@@ -45,3 +45,6 @@ dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12
 .gloss{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:linear-gradient(165deg,var(--card2),transparent 140%)}
 .gloss dt{font-weight:800;color:var(--teal);margin-bottom:6px;font-size:16px}
 .gloss dd{margin:0;font-size:14px}
+
+/* v12: friction lines above the concept headline */
+.friction{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:13px;letter-spacing:.08em;color:var(--teal,#2dd4bf);margin:0 0 14px}
