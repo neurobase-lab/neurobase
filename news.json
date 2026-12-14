@@ -1,5 +1,15 @@
 [
-    {
+  {
+    "date": "2026-12-11",
+    "source": "Molecular Autism",
+    "summary_en": "A cross-sectional MRI study published in Molecular Autism on December 11, 2026 compared 49 autistic adults aged 30-73 years with 59 age-, sex- and IQ-matched controls. Compared with controls, the autistic group showed significantly reduced DTI-ALPS indices, significantly larger bilateral lateral ventricle volumes and significantly smaller total brain volume, as well as greater age-associated increases in white matter perivascular space volume fraction in the left inferior parietal lobule and in right lateral ventricle volume. The groups did not differ in choroid plexus volume or extra-axial cerebrospinal fluid volume. The authors note that the cross-sectional design cannot show how these measures change within an individual over time, that none of the autistic participants had a diagnosis of mild cognitive impairment or dementia, that participants were predominantly of average or above-average intelligence, and that health-related factors may have influenced the findings. They describe cerebrospinal fluid dysregulation as a potential candidate substrate that may contribute to the increased prevalence of dementia in autistic adults.",
+    "summary_ja": "Molecular Autism に2026年12月11日付で掲載された横断研究です。30〜73歳の自閉症のある成人49人と、年齢・性別・IQをそろえた対照群59人を対象にMRIで比較しました。対照群と比べて、自閉症群ではDTI-ALPS指数が有意に低く、両側の側脳室容積が有意に大きく、全脳容積が有意に小さい結果でした。また、左下頭頂小葉の白質血管周囲腔の容積分率と右側脳室容積について、年齢に伴う増加がより大きいことも報告されています。脈絡叢容積と軸外脳脊髄液量には群間差がありませんでした。著者らは、横断研究のため個人の中でこれらの指標が時間とともにどう変わるかは示せないこと、対象者に軽度認知障害や認知症の診断を受けた人はいなかったこと、参加者は平均〜平均以上の知能の人が中心で一般化に限界があること、健康関連の要因が結果に影響した可能性があることを挙げています。そのうえで、脳脊髄液の調節の違いを、自閉症のある成人で認知症の有病率が高いことに関わる可能性のある候補として位置づけています。",
+    "title_en": "Study examines cerebrospinal fluid-related MRI markers in aging autistic adults",
+    "title_ja": "加齢期の自閉症成人で脳脊髄液関連のMRI指標を調べた研究が公表されました",
+    "url": "https://doi.org/10.1186/s13229-026-00756-7",
+    "stage": "研究公表"
+  },
+  {
     "date": "2026-12-10",
     "source": "Journal of Intelligence",
     "summary_en": "A qualitative case study published in the Journal of Intelligence on December 10, 2026 analysed interviews with 16 frontline teachers and three educational managers at two sites of one private autism support organisation in China, identifying 46 episodes of teaching adaptation. Mismatches between expectations and learner responses were reported to prompt changes in practice or in how problems were understood, while organisational support and family priorities shaped which adaptations could be attempted and sustained. The study analyses educators' reported decision-making processes; it does not evaluate the effectiveness of any specific intervention.",
