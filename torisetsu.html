@@ -19,6 +19,17 @@
 <script src="assets/motion.js" defer></script>
 <script src="assets/metrics.js" defer></script>
 <style>
+/* readability rework 2026-12-15: one question per screen, N-type benchmark */
+.step{display:none}.step.on{display:block}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:0 0 8px}
+.prog i{display:block;height:100%;background:var(--teal);transition:width .25s}
+.proglabel{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--mut);letter-spacing:.1em}
+.axislabel{font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.14em;color:var(--teal);margin:26px 0 10px}
+.bigq{font-size:20px;line-height:1.7;font-weight:600;color:#fff;margin:0 0 22px}
+.bigo{display:flex;flex-direction:column;gap:12px}
+.bigo button{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:16px 18px;min-height:56px;font-size:16.5px;text-align:left;cursor:pointer;width:100%}
+.bigo button:active,.bigo button.on{background:var(--teal);color:#04241e;border-color:var(--teal);font-weight:700}
+.backlink{background:none;border:none;color:var(--mut);font-size:14.5px;cursor:pointer;padding:10px 0;margin-top:14px}
 .qset{margin:0 0 8px}
 .qset h3{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:12px;letter-spacing:.14em;color:var(--teal);margin:22px 0 10px}
 .qtxt{font-size:15.5px;margin:0 0 8px}
@@ -26,10 +37,10 @@
 .opts button{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;font-size:14px;cursor:pointer}
 .opts button.on{background:var(--teal);color:#04241e;border-color:var(--teal);font-weight:700}
 .scenes{display:flex;gap:8px;flex-wrap:wrap}
-.scenes button{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px;font-size:14px;cursor:pointer}
+.scenes button{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:14px 18px;min-height:52px;font-size:16px;cursor:pointer}
 .scenes button.on{border-color:var(--teal);color:var(--teal)}
 #result{display:none}
-.patname{font-size:26px;font-weight:800;color:#fff;margin:6px 0 2px}
+.patname{font-size:30px;line-height:1.5;font-weight:800;color:#fff;margin:6px 0 2px}
 .radarwrap{max-width:340px;margin:10px auto}
 .axisbars{max-width:420px;margin:0 auto}
 .axisbars .row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}
@@ -65,13 +76,16 @@
 </header>
 <main>
   <section class="card" id="form">
-    <h2>場面で答える（20問）</h2>
-    <p class="mut">「よくある／ときどき／あまりない／ない」で答えてください。抽象的な性格診断ではなく、場面の言葉で聞きます。</p>
-    <div id="questions"></div>
-    <h3 style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.14em;color:var(--teal)">いちばん重い場面（複数えらべます）</h3>
-    <div class="scenes" id="scenes"></div>
-    <p style="margin-top:22px"><button class="btn" id="go" type="button">形を見る（無料プレビュー）</button></p>
-    <p class="mut" id="warn" style="color:var(--amber)"></p>
+    <div class="prog"><i id="progbar" style="width:0%"></i></div>
+    <p class="proglabel" id="proglabel">1 / 20</p>
+    <div id="steps"></div>
+    <div class="step" id="scenestep">
+      <p class="axislabel">最後に</p>
+      <p class="bigq">いちばん重い場面はどれですか（複数えらべます）</p>
+      <div class="scenes" id="scenes"></div>
+      <p style="margin-top:26px"><button class="btn" id="go" type="button">形を見る（無料プレビュー）</button></p>
+      <p><button class="backlink" id="backfromscene" type="button">← 前の質問に戻る</button></p>
+    </div>
   </section>
 
   <section class="card" id="result">
@@ -113,23 +127,35 @@ var AXES=[
 var SCENES=['会議','雑談','切替','感覚環境','締切','対人説明'];
 var OPTS=['よくある','ときどき','あまりない','ない'];
 var ans={},scenesOn={};
-var qbox=document.getElementById('questions');
-AXES.forEach(function(ax){
-  var d=document.createElement('div');d.className='qset';
-  d.innerHTML='<h3>'+ax.n+'</h3>';
-  ax.qs.forEach(function(q,qi){
-    var id=ax.k+qi;
-    var p=document.createElement('p');p.className='qtxt';p.textContent=q;d.appendChild(p);
-    var o=document.createElement('div');o.className='opts';
-    OPTS.forEach(function(t,oi){
-      var b=document.createElement('button');b.type='button';b.textContent=t;
-      b.onclick=function(){ans[id]=3-oi;var bs=o.querySelectorAll('button');for(var i=0;i<bs.length;i++)bs[i].classList.remove('on');b.classList.add('on');};
-      o.appendChild(b);
-    });
-    d.appendChild(o);
+var QUESTIONS=[];
+AXES.forEach(function(ax){ax.qs.forEach(function(q,qi){QUESTIONS.push({ax:ax,qi:qi,q:q});});});
+var TOTAL=QUESTIONS.length, cur=0;
+var sbox2=document.getElementById('steps');
+QUESTIONS.forEach(function(item,idx){
+  var d=document.createElement('div');d.className='step';d.id='step'+idx;
+  var id=item.ax.k+item.qi;
+  d.innerHTML='<p class="axislabel">'+item.ax.n+'</p><p class="bigq">'+item.q+'</p>';
+  var o=document.createElement('div');o.className='bigo';
+  OPTS.forEach(function(t,oi){
+    var b=document.createElement('button');b.type='button';b.textContent=t;
+    b.onclick=function(){ans[id]=3-oi;var bs=o.querySelectorAll('button');for(var i=0;i<bs.length;i++)bs[i].classList.remove('on');b.classList.add('on');setTimeout(function(){showStep(idx+1);},160);};
+    o.appendChild(b);
   });
-  qbox.appendChild(d);
+  d.appendChild(o);
+  if(idx>0){var bk=document.createElement('button');bk.type='button';bk.className='backlink';bk.textContent='← 前の質問に戻る';bk.onclick=function(){showStep(idx-1);};d.appendChild(bk);}
+  sbox2.appendChild(d);
 });
+function showStep(n){
+  cur=n;
+  for(var i=0;i<TOTAL;i++){document.getElementById('step'+i).classList.toggle('on',i===n);}
+  var sc=document.getElementById('scenestep');sc.classList.toggle('on',n>=TOTAL);
+  var pct=n>=TOTAL?100:Math.round(n/TOTAL*100);
+  document.getElementById('progbar').style.width=pct+'%';
+  document.getElementById('proglabel').textContent=n>=TOTAL?('全'+TOTAL+'問 回答ずみ'):((n+1)+' / '+TOTAL);
+  document.getElementById('form').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('backfromscene').onclick=function(){showStep(TOTAL-1);};
+showStep(0);
 var sbox=document.getElementById('scenes');
 SCENES.forEach(function(s){
   var b=document.createElement('button');b.type='button';b.textContent=s;
@@ -148,8 +174,7 @@ var PATTERNS={
 };
 document.getElementById('go').onclick=function(){
   var total=0;AXES.forEach(function(ax){total+=ax.qs.length;});
-  if(Object.keys(ans).length<total){document.getElementById('warn').textContent='未回答の質問があります（'+(total-Object.keys(ans).length)+'問）。';return;}
-  document.getElementById('warn').textContent='';
+  if(Object.keys(ans).length<total){showStep(Object.keys(ans).length);return;}
   var scores=AXES.map(function(ax){
     var s=0,mx=0;ax.qs.forEach(function(q,qi){s+=ans[ax.k+qi]||0;mx+=3;});
     return {k:ax.k,n:ax.n,v:s/mx};
