@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自分のトリセツ｜拡張チェック（無料プレビュー）｜NEUROBASE</title>
+<meta name="description" content="20の場面の質問で、処理の配線の形を眺める拡張チェック。無料プレビューで形と摩擦場面のトップ1まで見られます。詳細レポートは ¥2,480。診断ではありません。">
+<link rel="canonical" href="https://neurobase-lab.github.io/neurobase/torisetsu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NEUROBASE">
+<meta property="og:title" content="自分のトリセツ｜NEUROBASE">
+<meta property="og:description" content="20の場面の質問で処理の配線の形を見る。無料プレビューつき。判定ではなく、自己理解のためのチェックです。">
+<meta property="og:url" content="https://neurobase-lab.github.io/neurobase/torisetsu.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/design.css">
+<script src="assets/i18n.js"></script>
+<script src="assets/motion.js" defer></script>
+<script src="assets/metrics.js" defer></script>
+<style>
+.qset{margin:0 0 8px}
+.qset h3{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:12px;letter-spacing:.14em;color:var(--teal);margin:22px 0 10px}
+.qtxt{font-size:15.5px;margin:0 0 8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.opts button{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;font-size:14px;cursor:pointer}
+.opts button.on{background:var(--teal);color:#04241e;border-color:var(--teal);font-weight:700}
+.scenes{display:flex;gap:8px;flex-wrap:wrap}
+.scenes button{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px;font-size:14px;cursor:pointer}
+.scenes button.on{border-color:var(--teal);color:var(--teal)}
+#result{display:none}
+.patname{font-size:26px;font-weight:800;color:#fff;margin:6px 0 2px}
+.radarwrap{max-width:340px;margin:10px auto}
+.axisbars{max-width:420px;margin:0 auto}
+.axisbars .row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}
+.axisbars .nm{width:110px;color:var(--mut)}
+.axisbars .bar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.axisbars .bar i{display:block;height:100%;background:var(--teal)}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">NEUROBASE</a>
+    <nav>
+      <a href="core.html">脳の核心</a>
+      <a href="check.html">7つの視点チェック</a>
+      <a href="torisetsu.html">自分のトリセツ</a>
+      <a href="library.html">ライブラリ</a>
+      <a href="premium.html">有料の棚</a>
+      <a href="news.html">制度と調査の動き</a>
+      <a href="about.html">このサイトについて</a>
+    </nav>
+    <button class="langbtn" id="langToggle">EN</button>
+  </div>
+  <div class="hero">
+    <div>
+      <p class="friction">会議で頭が真っ白になる。雑談の輪に入れない。同時並行で崩れる。</p>
+      <h1>自分のトリセツ</h1>
+      <p>20の場面の質問で、処理の配線の形を眺める。無料プレビューで「形」と「いちばん重い場面」まで見られます。</p>
+      <div class="specbar" aria-hidden="true"></div>
+      <p class="mut">無料プレビュー ¥0 ／ 詳細レポート ¥2,480（note で販売）／ 判定ではなく、自己理解のためのチェックです</p>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="card" id="form">
+    <h2>場面で答える（20問）</h2>
+    <p class="mut">「よくある／ときどき／あまりない／ない」で答えてください。抽象的な性格診断ではなく、場面の言葉で聞きます。</p>
+    <div id="questions"></div>
+    <h3 style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.14em;color:var(--teal)">いちばん重い場面（複数えらべます）</h3>
+    <div class="scenes" id="scenes"></div>
+    <p style="margin-top:22px"><button class="btn" id="go" type="button">形を見る（無料プレビュー）</button></p>
+    <p class="mut" id="warn" style="color:var(--amber)"></p>
+  </section>
+
+  <section class="card" id="result">
+    <p class="friction">あなたの処理の形（無料プレビュー）</p>
+    <div class="radarwrap"><svg id="radar" viewBox="0 0 300 300" width="100%" role="img" aria-label="6軸レーダー"></svg></div>
+    <div class="axisbars" id="axisbars"></div>
+    <p class="patname" id="patname"></p>
+    <p id="patline" style="margin:0 0 4px"></p>
+    <p class="mut" id="topscene"></p>
+    <p style="margin-top:16px">
+      <button class="btn sub" id="cardbtn" type="button">結果カードを画像で保存</button>
+      <a class="btn ghost" href="check.html">7つの視点チェック（無料）へ</a>
+    </p>
+    <div style="border-top:1px solid var(--line);margin-top:22px;padding-top:18px">
+      <h3 style="margin:0 0 6px">この先は『自分のトリセツ』詳細レポート（¥2,480）</h3>
+      <p style="margin:0 0 6px">プレビューで見えたのは形とトップの場面だけです。レポートでは、あなたのパターンの5章（処理マップ／摩擦場面トップ3／場面別の設計／自分の取扱説明／7日間の観察課題）と付録テンプレートが読めます。回答パターンの組み合わせから作る定型レポートで、医学的な判定は含みません。</p>
+      <p style="margin:0 0 10px" class="mut">まず手順から始めるなら、入口の1本（¥980）が先にあります。</p>
+      <p>
+        <a class="btn" href="premium.html">有料の棚でレポートと入口記事を見る</a>
+        <a class="btn ghost" href="https://note.com/projectbase/n/n741f74e514e6" target="_blank" rel="noopener">入口記事 ¥980 を note で見る</a>
+      </p>
+    </div>
+    <p class="disc" style="margin-top:18px"><strong>免責:</strong> 本チェックは教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。結果は自己理解のための目安であり、特性の現れ方には大きな個人差があります。</p>
+  </section>
+</main>
+<footer>
+  NEUROBASE — Developmental Traits &amp; Research<br>
+  <span>本サイトの内容は教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。</span>
+</footer>
+<script>
+var AXES=[
+ {k:'imm',n:'没頭の深さ',qs:['面白い作業に入ると、声をかけられても気づかない','気づいたら何時間も経っていることがある','途中で止められると、戻るのに時間がかかる']},
+ {k:'sen',n:'感覚の敏感さ',qs:['音や光が強い場所では、内容より先に疲れる','人の多い場所から帰ると、どっと消耗する','服の感触や室温など、環境の細部が気になって集中が切れる']},
+ {k:'big',n:'全体像志向',qs:['細部から入る説明より、全体の地図を先に見たい','「結局どういう話か」が掴めないと、手が動かない','部分の正しさより、全体のつながりが気になる']},
+ {k:'swi',n:'切替の重さ',qs:['予定が急に変わると、しばらく頭が追いつかない','作業を切り替えるたびに、立て直しのコストがかかる','同時並行の依頼が重なると、全部が止まる']},
+ {k:'out',n:'出力の詰まり',qs:['頭の中では分かっているのに、言葉にすると薄くなる','会議で言おうとしたことが、終わってから浮かぶ','書く・話すの出口で、いつも渋滞が起きる']},
+ {k:'fat',n:'疲労の溜まりやすさ',qs:['何もしていない日でも、夕方には電池が切れている','人と会った翌日は、回復に時間が必要になる','頑張れた日の反動が、翌日以降にまとめて来る','休んでも、疲れの底が抜けない感じが残る']}
+];
+var SCENES=['会議','雑談','切替','感覚環境','締切','対人説明'];
+var OPTS=['よくある','ときどき','あまりない','ない'];
+var ans={},scenesOn={};
+var qbox=document.getElementById('questions');
+AXES.forEach(function(ax){
+  var d=document.createElement('div');d.className='qset';
+  d.innerHTML='<h3>'+ax.n+'</h3>';
+  ax.qs.forEach(function(q,qi){
+    var id=ax.k+qi;
+    var p=document.createElement('p');p.className='qtxt';p.textContent=q;d.appendChild(p);
+    var o=document.createElement('div');o.className='opts';
+    OPTS.forEach(function(t,oi){
+      var b=document.createElement('button');b.type='button';b.textContent=t;
+      b.onclick=function(){ans[id]=3-oi;var bs=o.querySelectorAll('button');for(var i=0;i<bs.length;i++)bs[i].classList.remove('on');b.classList.add('on');};
+      o.appendChild(b);
+    });
+    d.appendChild(o);
+  });
+  qbox.appendChild(d);
+});
+var sbox=document.getElementById('scenes');
+SCENES.forEach(function(s){
+  var b=document.createElement('button');b.type='button';b.textContent=s;
+  b.onclick=function(){scenesOn[s]=!scenesOn[s];b.classList.toggle('on',!!scenesOn[s]);};
+  sbox.appendChild(b);
+});
+var PATTERNS={
+ 'imm+swi':['深く潜る人','没頭の深さと切替の重さが対になった形。入るまでと出るまでに設計が要ります。'],
+ 'imm+big':['全体を掴んで潜る人','地図が見えたときに最も深く入れる形。'],
+ 'sen+fat':['入力で消耗する人','感覚の入力がそのまま疲労に変わる形。環境の設計が効きます。'],
+ 'sen+big':['空気を読む人','場の全体と感覚の細部を同時に拾う形。拾いすぎの配分が鍵です。'],
+ 'out+fat':['出てこないまま疲れる人','出力の渋滞が消耗を生む形。出口の橋の設計が先です。'],
+ 'out+big':['頭の中では完成している人','全体は見えているのに出口で詰まる形。出力の単位を小さく割る設計が合います。'],
+ 'swi+fat':['切り替えで削られる人','切替のたびに電池が減る形。切替の回数そのものを減らす設計が効きます。'],
+ 'imm+out':['潜って、詰まる人','深く考えられるのに出口で止まる形。出す場面の設計が鍵です。']
+};
+document.getElementById('go').onclick=function(){
+  var total=0;AXES.forEach(function(ax){total+=ax.qs.length;});
+  if(Object.keys(ans).length<total){document.getElementById('warn').textContent='未回答の質問があります（'+(total-Object.keys(ans).length)+'問）。';return;}
+  document.getElementById('warn').textContent='';
+  var scores=AXES.map(function(ax){
+    var s=0,mx=0;ax.qs.forEach(function(q,qi){s+=ans[ax.k+qi]||0;mx+=3;});
+    return {k:ax.k,n:ax.n,v:s/mx};
+  });
+  // radar
+  var cx=150,cy=150,R=105,pts=[],grid='';
+  function pt(i,r){var a=-Math.PI/2+i*Math.PI/3;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];}
+  for(var g=1;g<=3;g++){var gp=[];for(var i=0;i<6;i++){var p=pt(i,R*g/3);gp.push(p[0].toFixed(1)+','+p[1].toFixed(1));}grid+='<polygon points="'+gp.join(' ')+'" fill="none" stroke="#263144"/>';}
+  scores.forEach(function(s,i){var p=pt(i,R*s.v);pts.push(p[0].toFixed(1)+','+p[1].toFixed(1));
+    var lp=pt(i,R+22);grid+='<text x="'+lp[0]+'" y="'+lp[1]+'" fill="#93a1b3" font-size="11" text-anchor="middle">'+s.n+'</text>';});
+  document.getElementById('radar').innerHTML=grid+'<polygon points="'+pts.join(' ')+'" fill="rgba(45,212,191,.25)" stroke="#2dd4bf" stroke-width="2"/>';
+  var bars=document.getElementById('axisbars');bars.innerHTML='';
+  scores.forEach(function(s){var r=document.createElement('div');r.className='row';r.innerHTML='<span class="nm">'+s.n+'</span><span class="bar"><i style="width:'+Math.round(s.v*100)+'%"></i></span><span>'+Math.round(s.v*100)+'</span>';bars.appendChild(r);});
+  var sorted=scores.slice().sort(function(a,b){return b.v-a.v;});
+  var key=sorted[0].k+'+'+sorted[1].k, key2=sorted[1].k+'+'+sorted[0].k;
+  var pat=PATTERNS[key]||PATTERNS[key2]||['場面で変わる人','突出した軸がなく、場面ごとに形が変わるタイプ。重い場面の記録が読み解きの入口になります。'];
+  document.getElementById('patname').textContent=pat[0];
+  document.getElementById('patline').textContent=pat[1];
+  var sc=Object.keys(scenesOn).filter(function(s){return scenesOn[s];});
+  document.getElementById('topscene').textContent=sc.length?('いちばん重い場面: '+sc.join(' ／ ')):'重い場面は未選択です。レポートでは場面トップ3まで読み解きます。';
+  var res=document.getElementById('result');res.style.display='block';res.scrollIntoView({behavior:'smooth'});
+  window._nbPattern=pat[0];window._nbScores=scores;
+};
+document.getElementById('cardbtn').onclick=function(){
+  var c=document.createElement('canvas');c.width=1200;c.height=630;var x=c.getContext('2d');
+  x.fillStyle='#070a10';x.fillRect(0,0,1200,630);
+  x.strokeStyle='#2dd4bf';x.lineWidth=3;x.strokeRect(24,24,1152,582);
+  x.fillStyle='#2dd4bf';x.font='700 30px sans-serif';x.fillText('NEUROBASE — 自分のトリセツ',60,90);
+  x.fillStyle='#e8edf4';x.font='800 64px sans-serif';x.fillText(window._nbPattern||'',60,180);
+  x.font='26px sans-serif';x.fillStyle='#93a1b3';
+  (window._nbScores||[]).forEach(function(s,i){x.fillText(s.n+': '+'■'.repeat(Math.round(s.v*10))+' '+Math.round(s.v*100),60,250+i*52);});
+  x.fillStyle='#93a1b3';x.font='22px sans-serif';x.fillText('判定ではなく、自己理解のためのチェックです — neurobase-lab.github.io/neurobase/torisetsu.html',60,580);
+  var a=document.createElement('a');a.download='neurobase-torisetsu-card.png';a.href=c.toDataURL('image/png');a.click();
+};
+</script>
+</body>
+</html>
