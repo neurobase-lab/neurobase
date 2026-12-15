@@ -48,3 +48,7 @@ dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12
 
 /* v12: friction lines above the concept headline */
 .friction{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:13px;letter-spacing:.08em;color:var(--teal,#2dd4bf);margin:0 0 14px}
+
+/* readability rework 2026-12-15 (N-type benchmark): diagnosis pages */
+label.q{font-size:16px;line-height:1.8;padding:16px 18px;margin:0 0 12px;border-radius:12px}
+label.q input{width:19px;height:19px;margin-right:10px;vertical-align:-3px}
