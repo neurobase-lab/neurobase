@@ -1,5 +1,33 @@
 [
   {
+    "date": "2026-12-18",
+    "source": "厚生労働省『令和８年 障害者雇用状況の集計結果』",
+    "summary_en": "On December 18, 2026, Japan's Ministry of Health, Labour and Welfare published its 2026 tally of disability employment as of June 1, 2026. Private companies employed 728,810.0 people with disabilities (up 3.4% year on year), an actual employment rate of 2.47%, and 47.3% of companies met the statutory rate of 2.5% then in force. Counts follow the legal method, where people with severe disabilities count as two and part-time workers generally as 0.5. The statutory rate rose to 2.7% for private companies on July 1, 2026, but this tally uses the earlier standard.",
+    "summary_ja": "厚生労働省が2026年12月18日に、障害者雇用促進法に基づく令和8年の雇用状況集計（2026年6月1日時点）を公表しました。民間企業の雇用障害者数は72万8,810.0人（前年比3.4％増）、実雇用率は2.47％で、法定雇用率（当時2.5％）を達成した企業の割合は47.3％でした。人数は法律上の算定方法によるもので、重度障害者等は2人分、短時間労働者は原則0.5人分として数えられています。法定雇用率は2026年7月1日から民間企業2.7％に引き上げられていますが、この集計は引き上げ前の基準です。",
+    "title_en": "MHLW published the 2026 tally of disability employment",
+    "title_ja": "令和8年 障害者雇用状況の集計結果が公表されました",
+    "url": "https://www.mhlw.go.jp/stf/newpage_78061.html"
+  },
+  {
+    "date": "2026-12-18",
+    "source": "Nature Communications",
+    "summary_en": "A mouse study published in Nature Communications on December 18, 2026. Using an observational fear task, where one mouse watches another receive foot shocks, the researchers examined how ventromedial prefrontal cortex (vmPFC) neurons represent self and other experiences. Mice lacking Shank3, a gene linked to autism spectrum disorder, showed altered freezing and escape-related behavior, and the congruence between vmPFC responses to self-shock and other-shock was disrupted. This is basic research in a specific genetic mouse model; it does not establish the same mechanism in people or point to a treatment.",
+    "summary_ja": "Nature Communicationsに2026年12月18日に掲載されたマウス研究です。別のマウスが電気ショックを受ける様子を観察する課題で、腹内側前頭前野（vmPFC）の神経細胞が「自分の経験」と「他者の経験」をどう表すかを調べました。自閉スペクトラム症に関連するShank3遺伝子を欠くマウスでは、観察時のすくみや回避行動が通常のマウスと異なり、自分へのショックと他者へのショックに対するvmPFC神経細胞の反応のそろい方にも乱れが見られました。これは特定の遺伝子モデルマウスでの基礎研究で、人への当てはめや治療を示すものではありません。",
+    "title_en": "Mouse study: prefrontal neurons that jointly represent self and others were disrupted without Shank3",
+    "title_ja": "マウス研究：自分と他者の経験を重ねて表す前頭前野の神経活動が、Shank3欠損でずれていました",
+    "url": "https://www.nature.com/articles/s41467-026-79795-w"
+  },
+  {
+    "date": "2026-12-15",
+    "source": "Behavioral Sciences",
+    "stage": "研究公表",
+    "summary_en": "A study published in Behavioral Sciences on December 15, 2026 examined whether negative relative implicit associations with autism extend from the group level to a specific child, using three Implicit Association Test (IAT) experiments (Experiment 1: 60 participants; Experiment 2: 122 valid participants; Experiment 3: 90 valid participants). Significant negative relative implicit associations were found for the autistic group as a category and for a child presented with an autism diagnostic label. For a child described through autism-related behaviours without a label, a significant association appeared in the full sample, but neither the balanced-sample nor the version-adjusted sensitivity analysis was significant, so the authors state this behaviour-based finding should be interpreted cautiously. The person-level associations in Experiments 2 and 3 did not differ significantly, and no statistically significant associations were detected between implicit associations and either stigma endorsement or autism knowledge. The study measures implicit associations in an experimental setting; it does not describe the characteristics of any individual.",
+    "summary_ja": "Behavioral Sciences に2026年12月15日付で掲載された研究です。潜在連合テスト（IAT）を用いた3つの実験（実験1: 60人、実験2: 有効122人、実験3: 有効90人）で、自閉症への否定的な相対的潜在連合が、集団レベルから特定の子ども個人へ広がるかを調べました。自閉症のある集団というカテゴリと、診断ラベルを付けられた子どもについては、有意な否定的な相対的潜在連合が見られました。一方、ラベルなしに自閉症関連の行動だけで示された子どもについては、全サンプルでは有意な連合が見られたものの、バランスを取ったサンプルでも版を調整した感度分析でも有意ではなく、著者らはこの行動ベースの結果は慎重に解釈すべきだとしています。実験2と3の個人レベルの連合に有意差はなく、潜在連合とスティグマの支持や自閉症に関する知識との間にも統計的に有意な関連は検出されませんでした。これは実験場面での潜在連合を測った研究であり、個人の特性そのものを示すものではありません。",
+    "title_en": "Study examines implicit associations extending from the autistic group to a labelled child",
+    "title_ja": "自閉症への潜在的な連合が集団から診断ラベル付きの子ども個人へ広がるかを調べた研究が公表されました",
+    "url": "https://www.mdpi.com/2076-328X/16/12/2400"
+  },
+  {
     "date": "2026-12-14",
     "source": "Personality and Social Psychology Bulletin",
     "summary_en": "A study published online in Personality and Social Psychology Bulletin on December 14, 2026. Four experiments with a total of 2,025 participants tested competing accounts (de-gendering vs. masculinization) of how impressions of autistic men and women differ from those of nonautistic men and women. Results generally favored the de-gendering account: autistic men were viewed as less masculine and autistic women as less feminine than their nonautistic counterparts. This de-gendering helped explain autistic adults being construed as machine-like (mechanistic dehumanization) and childlike (infantilization) in measurement-of-mediation and experimental-causal-chain designs. These impressions were not fully reducible to general negativity toward autistic adults, and were not applied to another neurodivergent group, men and women with ADHD. The study examines how impressions are formed; it does not describe the characteristics of any individual.",
